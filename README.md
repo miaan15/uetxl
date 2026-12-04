@@ -47,25 +47,25 @@ static void         uetxl_set_desc_with_default_params(UETXL_Desc *desc);
 ## Enums
 
 ```c
-typedef enum {
+enum {
     ROOM_TYPE_NORMAL    = 1 << 0,
     ROOM_TYPE_LAB       = 1 << 1,
     ROOM_TYPE_FIELD     = 1 << 2,
-} ROOM_TYPE;
+};
 ```
 
 ```c
-typedef enum {
+enum {
     COURSE_FLAG_NORMAL      = 1 << 0,
     COURSE_FLAG_ELECTIVE    = 1 << 1,
     COURSE_FLAG_IMPORTANT   = 1 << 2,
-} COURSE_FLAG;
+};
 ```
 
 ## Structs
 
 ```c
-typedef struct {
+struct UETXL_Desc {
     i32     room_num;
     i32     teacher_num;
     i32     course_num;
@@ -98,34 +98,34 @@ typedef struct {
     u64     solver_seed;
     i32     solver_large_gap_period_num;
     i32     solver_large_continuous_period_num;
-} UETXL_Desc;
+};
 ```
 
 ### Entities
 
 ```c
-typedef struct {
+struct RoomDef {
     i64         id;
     char        name[64];
 
     ROOM_TYPE   type;
     i32         student_cap;
     u64         unavailable_period_mask;
-} RoomDef;
+};
 ```
 
 ```c
-typedef struct {
+struct TeacherDef {
     i64     id;
     char    name[64];
 
     i32     max_period_per_day; // if <= 0 -> no period cap
     u64     unavailable_period_mask;
-} TeacherDef;
+};
 ```
 
 ```c
-typedef struct {
+struct CourseDef {
     i64     id;
     char    name[64];
     i32     lecture_idx;
@@ -138,11 +138,11 @@ typedef struct {
 
     // do not set these during initialization
     i32     cohort_idx;
-} CourseDef;
+};
 ```
 
 ```c
-typedef struct {
+struct CohortDef {
     i64     id;
     char    name[64];
 
@@ -151,23 +151,23 @@ typedef struct {
 
     // do not set these during initialization
     i32     *course_list;
-} CohortDef;
+};
 ```
 
 ### Timetable
 
 ```c
-typedef struct {
+struct TimetableEntry {
     i32     course_idx;
     i32     room_idx;
     i32     period;
-} TimetableEntry;
+};
 ```
 
 ```c
-typedef struct {
+struct Timetable {
     TimetableEntry  *list;
     i32             len;
-} Timetable;
+};
 ```
 
